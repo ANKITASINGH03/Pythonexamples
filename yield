@@ -1,0 +1,30 @@
+from pathlib import Path
+
+LOG_FILE = Path(r"C:\Users\Ankita\Downloads\production_application.log")
+
+def read_logs(file_path):
+
+    try:
+        with open(file_path, "r", encoding="utf-8", errors="replace") as f:
+
+            for line_number, line in enumerate(f, start=1):
+
+                line = line.rstrip("\n")
+
+                if line:
+                    yield line_number, line
+
+    except FileNotFoundError:
+        print(f"ERROR: Log file not found: {file_path}")
+
+    except PermissionError:
+        print(f"ERROR: Permission denied: {file_path}")
+
+    except OSError as e:
+        print(f"ERROR: Unable to read log file: {e}")
+
+
+for line_number, line in read_logs(LOG_FILE):
+
+    if "ERROR" in line:
+        print(f"Line {line_number}: {line}")
